@@ -1,0 +1,39 @@
+// Online sample edition; no API key is required.
+const BASE_URL = 'https://chaimiyunqq-del.github.io/daily-english-brief';
+const fm = FileManager.local();
+const cachePath = fm.joinPath(fm.documentsDirectory(), 'daily-english-brief-online.json');
+const family = config.widgetFamily || 'large';
+const accessory = family.startsWith('accessory');
+const widget = new ListWidget();
+if (!accessory) { widget.backgroundColor = new Color('#f5f3ed'); widget.setPadding(10,12,10,12); }
+widget.refreshAfterDate = new Date(Date.now()+60*60*1000);
+function valid(data) { return data && data.editions && data.editions[0] && data.editions[0].articles && data.editions[0].articles[0] && data.sample_date; }
+async function readData() {
+  try {
+    const req = new Request(`${BASE_URL}/data/widget.json?t=${Math.floor(Date.now()/3600000)}`); req.timeoutInterval=10;
+    const data = await req.loadJSON(); if (!valid(data)) throw new Error('Invalid data');
+    fm.writeString(cachePath,JSON.stringify(data)); return {data,cached:false};
+  } catch (_) { try { const data=JSON.parse(fm.readString(cachePath)); if(valid(data)) return {data,cached:true}; } catch (_) {} return {data:null,cached:false}; }
+}
+function add(value,size,bold) { const t=widget.addText(value); t.font=bold?Font.boldSystemFont(size):Font.systemFont(size); if(!accessory)t.textColor=new Color('#252923'); return t; }
+const result=await readData();
+if (!result.data) { add('Daily English Brief',14,true); if(family!=='accessoryInline')add('Connect to the internet once.',11,false); }
+else {
+  const edition=result.data.editions[0], article=edition.articles[0];
+  widget.url=`${BASE_URL}/?date=${encodeURIComponent(edition.date)}#${encodeURIComponent(article.id)}`;
+  if(family==='accessoryInline') add(article.title,12,false);
+  else if(family==='accessoryCircular') add('DAILY\nBRIEF',11,true);
+  else if(family==='accessoryRectangular') { add(result.cached?'DAILY BRIEF · SAVED':'DAILY ENGLISH BRIEF',9,true); const t=add(article.title,12,true);t.lineLimit=2; if(article.vocabulary && article.vocabulary[0]) add(article.vocabulary[0].phrase,10,false); }
+  else {
+    const large=['large','extraLarge','extraLargePortrait'].includes(family); let picture=null;
+    if(large) {
+      const imagePath=fm.joinPath(fm.documentsDirectory(),`daily-brief-${article.id}.png`);
+      try { const req=new Request(`${BASE_URL}/widget.png?v=${encodeURIComponent(result.data.sample_date)}`); req.timeoutInterval=10; picture=await req.loadImage(); fm.writeImage(imagePath,picture); }
+      catch (_) { try { picture=fm.readImage(imagePath); } catch (_) {} }
+    }
+    if(picture) widget.backgroundImage=picture;
+    else { add(`DAILY ENGLISH BRIEF · ${edition.date}${result.cached?' · SAVED':''}`,9,true);widget.addSpacer(4);const title=add(article.title,15,true);title.lineLimit=2;widget.addSpacer(5);const body=add(article.paragraph,10,false);body.lineLimit=0;body.minimumScaleFactor=0.7; }
+  }
+}
+if(config.runsInWidget) { Script.setWidget(widget); Script.complete(); }
+else { await widget.presentLarge(); Script.complete(); }

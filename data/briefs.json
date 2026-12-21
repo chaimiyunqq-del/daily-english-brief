@@ -1,0 +1,38 @@
+{
+  "editions": [
+    {
+      "date": "2026-12-21",
+      "articles": [
+        {
+          "id": "city-trees",
+          "category": "SOCIETY",
+          "title": "A city makes room for a greener future",
+          "paragraph": "A fictional coastal city has unveiled a plan to bring more trees and public spaces into its busiest neighbourhoods. The proposal aims to cool streets during summer, improve air quality and give residents more places to meet. Officials say the work would be carried out in stages, with local communities invited to shape the final design. Supporters see the scheme as a long-term investment in public health, while critics want clearer assurances about its cost. The debate illustrates a broader challenge for cities: how to make urban life more resilient without leaving vulnerable residents behind.",
+          "translation": "가상의 한 해안 도시가 가장 붐비는 지역에 나무와 공공 공간을 늘리는 계획을 발표했다. 이 제안은 여름철 거리의 온도를 낮추고 대기 질을 개선하며 주민들에게 더 많은 만남의 장소를 제공하는 것을 목표로 한다. 관계자들은 지역 주민들이 최종 설계에 참여하도록 초대받고 공사는 단계적으로 진행될 것이라고 말한다. 지지자들은 이 계획을 공중 보건에 대한 장기 투자로 보는 반면, 비판자들은 비용에 대한 더 명확한 보장을 원한다. 이 논쟁은 취약한 주민을 소외시키지 않으면서 도시 생활의 회복력을 높이는 방법이라는 더 넓은 과제를 보여준다.",
+          "vocabulary": [{"phrase":"unveiled a plan","meaning":"계획을 발표했다"},{"phrase":"carried out in stages","meaning":"단계적으로 시행되는"},{"phrase":"shape the final design","meaning":"최종 설계에 영향을 주다"},{"phrase":"a long-term investment","meaning":"장기적인 투자"},{"phrase":"clearer assurances","meaning":"더 명확한 보장"},{"phrase":"leaving vulnerable residents behind","meaning":"취약한 주민을 소외시키는 것"}]
+        },
+        {
+          "id": "research-sharing",
+          "category": "SCIENCE & TECHNOLOGY",
+          "title": "Researchers rethink how knowledge is shared",
+          "paragraph": "In this fictional example, a group of universities is testing a new way to share research findings with the public. Instead of relying solely on technical papers, participating teams would publish plain-language explanations alongside their work. The initiative is intended to make evidence easier to understand and encourage informed debate. Researchers acknowledge that simplifying complex findings can be difficult, particularly when results are preliminary or uncertain. Even so, they argue that clear communication should be treated as an essential part of the research process, rather than an optional extra added at the end.",
+          "translation": "이 가상 사례에서 한 대학 연합은 연구 결과를 대중과 공유하는 새로운 방식을 시험하고 있다. 참여 연구팀은 전문 논문에만 의존하는 대신 연구와 함께 쉬운 언어로 된 설명을 발표하게 된다. 이 계획은 근거를 더 쉽게 이해하도록 하고 충분한 정보에 기반한 토론을 장려하기 위한 것이다. 연구자들은 특히 결과가 예비적이거나 불확실할 때 복잡한 발견을 단순화하기가 어려울 수 있다고 인정한다. 그럼에도 명확한 소통은 마지막에 덧붙이는 선택 사항이 아니라 연구 과정의 필수 요소로 다뤄져야 한다고 주장한다.",
+          "vocabulary": [{"phrase":"research findings","meaning":"연구 결과"},{"phrase":"relying solely on","meaning":"오로지 ~에 의존하는 것"},{"phrase":"plain-language explanations","meaning":"쉬운 언어로 된 설명"},{"phrase":"informed debate","meaning":"정보에 기반한 토론"},{"phrase":"preliminary or uncertain","meaning":"예비적이거나 불확실한"},{"phrase":"an essential part of","meaning":"~의 필수적인 부분"}]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "articles": [
+        {
+          "id": "community-library",
+          "category": "CULTURE",
+          "title": "A library imagines a wider role",
+          "paragraph": "A fictional neighbourhood library is exploring how it might serve its community beyond lending books. Its draft proposal includes quiet study areas, shared workshops and free sessions on digital skills. Staff hope the changes would make the building useful to people of different ages and backgrounds. Some residents have welcomed the idea, while others have urged the library to protect its traditional role as a peaceful place to read. The discussion raises a familiar question: how can public institutions adapt to changing needs while preserving the qualities that made them valuable in the first place?",
+          "translation": "가상의 한 지역 도서관이 책을 빌려주는 일 외에 지역사회에 어떻게 기여할 수 있을지 모색하고 있다. 제안서 초안에는 조용한 학습 공간, 공동 작업실, 무료 디지털 기술 교육이 포함돼 있다. 직원들은 이러한 변화로 다양한 연령과 배경의 사람들이 건물을 유용하게 이용할 수 있기를 바란다. 일부 주민은 이 아이디어를 환영했지만, 다른 이들은 평화롭게 책을 읽는 장소라는 전통적인 역할을 지켜 달라고 촉구했다. 이 논의는 공공기관이 처음부터 가치를 지니게 한 특징을 보존하면서 변화하는 요구에 어떻게 적응할 수 있는가라는 익숙한 질문을 제기한다.",
+          "vocabulary": [{"phrase":"beyond lending books","meaning":"책을 빌려주는 일을 넘어"},{"phrase":"draft proposal","meaning":"제안서 초안"},{"phrase":"different ages and backgrounds","meaning":"다양한 연령과 배경"},{"phrase":"urged the library to","meaning":"도서관에 ~하도록 촉구했다"},{"phrase":"adapt to changing needs","meaning":"변화하는 요구에 적응하다"},{"phrase":"in the first place","meaning":"처음부터"}]
+        }
+      ]
+    }
+  ]
+}
