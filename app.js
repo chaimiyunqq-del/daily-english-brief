@@ -53,6 +53,7 @@
         const list = $('#articles'); let articles = [...edition.articles];
         if (followingToday && articles.length === 2 && articles.every(a=>a.source) && (nzHour()>=17 || nzHour()<7)) articles.reverse();
         list.replaceChildren(...articles.map((a,i) => articleCard(a,edition.date,i)));
+        const image=$('#wallpaper-preview-image'), link=$('#wallpaper-preview-link'); if (image && link && articles[0]?.wallpaper) { image.src=articles[0].wallpaper; link.href=articles[0].wallpaper; }
         if (updateUrl) { const url = new URL(location.href); url.searchParams.set('date',edition.date); url.hash = ''; history.replaceState(null,'',url); }
       }
       select.addEventListener('change', () => { followingToday=false; render(select.value,true); }); render(initial.date);
