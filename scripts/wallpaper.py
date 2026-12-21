@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 W,H=1206,2622
 LEFT,RIGHT=125,1081  # 10.36% per side
-TOP,BOTTOM=780,2310  # estimated clear areas, requires on-device validation
+TOP,BOTTOM=780,2230  # estimated clear areas, requires on-device validation
 REG=os.environ.get('BRIEF_FONT_REGULAR','/System/Library/Fonts/Supplemental/Arial.ttf')
 BOLD=os.environ.get('BRIEF_FONT_BOLD','/System/Library/Fonts/Supplemental/Arial Bold.ttf')
 KO=os.environ.get('BRIEF_FONT_KOREAN','/System/Library/Fonts/AppleSDGothicNeo.ttc')
@@ -54,7 +54,7 @@ def render(article):
         return (normal,strong,title,small,en,ko,title_lines,rows,lh,listrows,y) if y<=BOTTOM else None
     chosen=None
     # Preserve the paragraph, shrink first, then reduce optional expression entries.
-    for count in range(min(6,len(spans)),0,-1):
+    for count in range(min(8,len(spans)),0,-1):
         for size in range(35,21,-1):
             chosen=layout(size,count)
             if chosen: break
@@ -76,4 +76,10 @@ def render(article):
         for t in korean: d.text((LEFT,y),t,font=ko,fill='#4a554c'); y+=30
         y+=10
     assert y<=BOTTOM
+    source=article.get('source') or {}
+    if source.get('name') and source.get('published'):
+        label='Source: '+source['name']+'  ·  Published: '+source['published'][:10]
+        sourcefont=f(KO,21)
+        if d.textlength(label,font=sourcefont)>RIGHT-LEFT: raise ValueError('Source line too long')
+        d.text((LEFT,2270),label,font=sourcefont,fill=GREEN)
     out=io.BytesIO(); image.save(out,format='PNG'); return out.getvalue()
