@@ -41,13 +41,15 @@ def excerpt(items):
   if words>=65:break
  if words<40:raise ValueError('Source excerpt insufficient')
  return ' '.join(result)
-def nasa():
+def nasa(seen=None):
+ seen=seen or set()
  root=ET.fromstring(fetch('https://www.nasa.gov/news-release/feed/'))
  for item in root.findall('./channel/item'):
   title=item.findtext('title','').strip();url=item.findtext('link','').strip()
   try: date=email.utils.parsedate_to_datetime(item.findtext('pubDate','')).astimezone(datetime.timezone.utc)
   except (ValueError,TypeError):continue
   if not datetime.timedelta(0)<=NOW-date<=datetime.timedelta(days=7):continue
+  if url in seen:continue
   if not url.startswith(('https://www.nasa.gov/','https://science.nasa.gov/')) or '/image-article/' in url or re.search(r'test rig|performance data|solicitation|partnerships released|mission to test',title,re.I):continue
   # Restrict to NASA-owned authored text, excluding identified outside contributors.
   content=item.findtext('{http://purl.org/rss/1.0/modules/content/}encoded','')
@@ -56,7 +58,8 @@ def nasa():
   except ValueError:continue
   return {'id':'morning','category':'SCIENCE & TECHNOLOGY','title':title,'paragraph':text,'source':{'name':'NASA','url':url,'published':date.isoformat(),'original_headline':title}}
  raise ValueError('No reusable NASA article with sufficient text')
-def usgs():
+def usgs(seen=None):
+ seen=seen or set()
  ns={'a':'http://www.w3.org/2005/Atom'};root=ET.fromstring(fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.atom'))
  entries=[]
  for entry in root.findall('a:entry',ns):
@@ -64,6 +67,7 @@ def usgs():
   if m and float(m.group(1))>=5.5:entries.append((float(m.group(1)),entry))
  for _,entry in sorted(entries,key=lambda pair:pair[0],reverse=True)[:30]:
   link=entry.find('a:link',ns);url=link.get('href','') if link is not None else ''
+  if url in seen:continue
   eventid=url.rstrip('/').split('/')[-1]
   if not re.fullmatch(r'[a-zA-Z0-9]+',eventid) or not url.startswith('https://earthquake.usgs.gov/earthquakes/eventpage/'):continue
   ev=json.loads(fetch('https://earthquake.usgs.gov/fdsnws/event/1/query?eventid='+eventid+'&format=geojson'));props=ev['properties'];date=datetime.datetime.fromtimestamp(props['time']/1000,datetime.timezone.utc)
@@ -106,7 +110,13 @@ def enrich(articles):
 def run(output):
  # Always generate in a new staging directory. Never overwrite an earlier edition on failure.
  if (ROOT/'published'/DAY/'edition.json').exists():print('Edition already exists; no Gemini call');return
- articles=enrich([nasa(),usgs()]);out=Path(output)
+ seen=set()
+ for file in (ROOT/'published').glob('????-??-??/edition.json'):
+  try:
+   d=json.loads(file.read_text()); age=NOW.astimezone(ZoneInfo('Pacific/Auckland')).date()-datetime.date.fromisoformat(d['date'])
+   if datetime.timedelta(days=0)<=age<=datetime.timedelta(days=7):seen.update(x.get('source',{}).get('url') for x in d.get('articles',[]))
+  except (ValueError,KeyError,json.JSONDecodeError):continue
+ articles=enrich([nasa(seen),usgs(seen)]);out=Path(output)
  if out.exists():raise ValueError('Output already exists')
  with tempfile.TemporaryDirectory() as tmp:
   stage=Path(tmp)/'edition';stage.mkdir()
