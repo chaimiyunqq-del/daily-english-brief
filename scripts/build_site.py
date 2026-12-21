@@ -26,7 +26,7 @@ if editions:
   for article in edition['articles']:
    slot=article['id'].rsplit('-',1)[-1]
    article['widget_images']={}
-   for family,point_size in {'small':[160,160],'medium':[340,160],'large':[340,360]}.items():
+   for family,point_size in {'small':[160,160],'medium':[340,160],'large':[300,320]}.items():
     path=f"published/{edition['date']}/widget-{slot}-{family}.png"
     (out/path).write_bytes(render_widget(article,family,edition['date'],slot))
     article['widget_images'][family]={'path':path,'size':point_size}

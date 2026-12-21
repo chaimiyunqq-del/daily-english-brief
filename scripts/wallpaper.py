@@ -93,7 +93,9 @@ def render_widget(article, family="large", date="", slot=""):
     """Render the large widget independently, fitting full text before truncating."""
     width,height={'small':(486,486),'medium':(1032,486),'large':(1032,1098)}[family]
     canvas=Image.new('RGB',(width,height),'#f5f3ed'); d=ImageDraw.Draw(canvas)
-    left,right=48,width-48
+    # Large widgets reserve 10% at both sides for iOS clipping and rounded corners.
+    left = round(width * 0.10) if family == "large" else 48
+    right = width - left
     title_font=f(BOLD,38 if family=='small' else 46); header=f(BOLD,21 if family=='small' else 24); footer=f(BOLD,22 if family=='small' else 26)
     def wrap_title(value):
         lines=[]; line=''
