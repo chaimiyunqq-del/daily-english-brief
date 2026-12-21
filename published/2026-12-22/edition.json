@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-22",
+  "articles": [
+    {
+      "id": "morning",
+      "category": "SCIENCE & TECHNOLOGY",
+      "title": "NASA Odyssey’s Final Images of Mars Show Cratered Landscape",
+      "paragraph": "For 25 years, NASA’s 2001 Mars Odyssey orbiter mapped the ice, chemical makeup, and elements of the Red Planet’s surface, providing data that scientists still use today when looking for potential landing sites. Odyssey’s mission at Mars came to an end on Dec. 7, when the spacecraft’s propellant tanks indicated it was almost out of fuel. The final black-and-white images the spacecraft sent to Earth include several notable features. One shows Mount Sharp and Gale Crater, the home of NASA’s Curiosity Mars rover, though the rover’s location wasn’t captured. Two images reveal cratered landscapes, one of which shows a bright white patch of sand dunes detected by Odyssey’s heat-sensitive camera.",
+      "source": {
+        "name": "NASA",
+        "url": "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
+        "published": "2026-12-21T16:36:57+00:00",
+        "original_headline": "NASA Odyssey’s Final Images of Mars Show Cratered Landscape"
+      },
+      "translation": "25년 동안, NASA의 2001 마스 오디세이 궤도선은 화성 표면의 얼음, 화학적 구성, 원소들을 지도화하며 과학자들이 오늘날 잠재적인 착륙 지점을 찾을 때 여전히 사용하는 데이터를 제공했습니다. 오디세이의 화성 임무는 우주선의 추진제 탱크가 연료가 거의 바닥났음을 나타낸 12월 7일에 종료되었습니다. 우주선이 지구로 보낸 마지막 흑백 이미지에는 몇 가지 주목할 만한 특징이 포함되어 있습니다. 하나는 NASA의 큐리오시티 화성 탐사선의 본거지인 샤프 산과 게일 분화구를 보여주지만, 탐사선의 위치는 포착되지 않았습니다. 두 장의 이미지는 분화구가 있는 풍경을 보여주는데, 그중 하나는 오디세이의 열 감지 카메라로 감지된 밝은 흰색 모래 언덕을 보여줍니다.",
+      "vocabulary": [
+        {
+          "phrase": "chemical makeup",
+          "surface": "chemical makeup",
+          "meaning": "화학적 구성"
+        },
+        {
+          "phrase": "came to an end",
+          "surface": "came to an end",
+          "meaning": "끝나다, 종료되다"
+        },
+        {
+          "phrase": "out of fuel",
+          "surface": "out of fuel",
+          "meaning": "연료가 떨어진"
+        },
+        {
+          "phrase": "notable features",
+          "surface": "notable features",
+          "meaning": "주목할 만한 특징"
+        },
+        {
+          "phrase": "heat-sensitive camera",
+          "surface": "heat-sensitive camera",
+          "meaning": "열 감지 카메라"
+        }
+      ],
+      "sample": false,
+      "generated_at": "2026-12-21T16:46:22.097776+00:00"
+    },
+    {
+      "id": "evening",
+      "category": "WORLD",
+      "title": "M 7.1 - East of Hokkaido, Japan",
+      "paragraph": "A magnitude 7.1 earthquake occurred east of Hokkaido, Japan, in the Kuril Islands. The USGS assesses that some damage is possible but fatalities are unlikely, and that the impact should be relatively localized. Approximately 9,000 people experienced Strong (MMI VI) shaking. Aftershocks, some potentially with strong shaking, may follow this earthquake.",
+      "source": {
+        "name": "U.S. Geological Survey",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727",
+        "published": "2026-12-18T12:54:45.853000+00:00",
+        "original_headline": "M 7.1 - East of Hokkaido, Japan"
+      },
+      "translation": "일본 홋카이도 동쪽 쿠릴 열도에서 규모 7.1의 지진이 발생했습니다. 미국 지질조사국(USGS)은 일부 피해가 발생할 가능성은 있으나 인명 피해는 없을 것으로 보이며, 영향은 비교적 국지적일 것으로 평가했습니다. 약 9,000명의 사람들이 강한(MMI VI) 흔들림을 경험했습니다. 이번 지진 이후 강한 흔들림을 동반할 수 있는 여진이 뒤따를 수 있습니다.",
+      "vocabulary": [
+        {
+          "phrase": "magnitude 7.1 earthquake",
+          "surface": "magnitude 7.1 earthquake",
+          "meaning": "규모 7.1 지진"
+        },
+        {
+          "phrase": "some damage is possible",
+          "surface": "some damage is possible",
+          "meaning": "일부 피해가 발생할 가능성이 있다"
+        },
+        {
+          "phrase": "fatalities are unlikely",
+          "surface": "fatalities are unlikely",
+          "meaning": "인명 피해는 없을 것으로 보인다"
+        },
+        {
+          "phrase": "relatively localized",
+          "surface": "relatively localized",
+          "meaning": "비교적 국지적인"
+        },
+        {
+          "phrase": "may follow",
+          "surface": "may follow",
+          "meaning": "뒤따를 수 있다"
+        }
+      ],
+      "sample": false,
+      "generated_at": "2026-12-21T16:46:22.097776+00:00"
+    }
+  ],
+  "generated_at": "2026-12-21T16:46:22.097776+00:00"
+}
