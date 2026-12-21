@@ -116,7 +116,12 @@ def run(output):
    d=json.loads(file.read_text()); age=NOW.astimezone(ZoneInfo('Pacific/Auckland')).date()-datetime.date.fromisoformat(d['date'])
    if datetime.timedelta(days=0)<=age<=datetime.timedelta(days=7):seen.update(x.get('source',{}).get('url') for x in d.get('articles',[]))
   except (ValueError,KeyError,json.JSONDecodeError):continue
- articles=enrich([nasa(seen),usgs(seen)]);out=Path(output)
+ first=nasa(seen)
+ try: second=usgs(seen)
+ except (ValueError,urllib.error.URLError):
+  second=nasa(seen | {first['source']['url']})
+  second['id']='evening'
+ articles=enrich([first,second]);out=Path(output)
  if out.exists():raise ValueError('Output already exists')
  with tempfile.TemporaryDirectory() as tmp:
   stage=Path(tmp)/'edition';stage.mkdir()
