@@ -1,0 +1,32 @@
+name: One article review trial
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: one-article-trial
+  cancel-in-progress: false
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation fonts-noto-cjk
+      - run: python -m pip install 'Pillow==11.3.0'
+      - name: Generate one review draft
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BRIEF_FONT_REGULAR: /usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf
+          BRIEF_FONT_BOLD: /usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf
+          BRIEF_FONT_KOREAN: /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+        run: python scripts/news_trial.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: news-trial
+          path: trial-output/
+          retention-days: 3
+          if-no-files-found: error
