@@ -21,6 +21,15 @@ if root.exists():
   editions.append(edition)
 if editions:
  shutil.copytree(root,out/'published')
+ from wallpaper import render_widget
+ for edition in editions:
+  for article in edition['articles']:
+   slot=article['id'].rsplit('-',1)[-1]
+   article['widget_images']={}
+   for family,point_size in {'small':[160,160],'medium':[340,160],'large':[340,360]}.items():
+    path=f"published/{edition['date']}/widget-{slot}-{family}.png"
+    (out/path).write_bytes(render_widget(article,family,edition['date'],slot))
+    article['widget_images'][family]={'path':path,'size':point_size}
  (out/'data'/'briefs.json').write_text(json.dumps({'editions':editions},ensure_ascii=False))
  latest=editions[0];date=latest['date']
  for slot in ('morning','evening'):

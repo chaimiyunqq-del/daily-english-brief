@@ -1,46 +1,51 @@
-// Online edition. No API key is required.
-const BASE_URL = 'https://chaimiyunqq-del.github.io/daily-english-brief';
+// Install once. News, images, layout and links are supplied by your own HTTPS site.
+const BASE = 'https://chaimiyunqq-del.github.io/daily-english-brief';
 const fm = FileManager.local();
-const cachePath = fm.joinPath(fm.documentsDirectory(), 'daily-english-brief-online.json');
-const family = config.widgetFamily || 'large';
-const accessory = family.startsWith('accessory');
+const dir = fm.documentsDirectory();
+const family = ['small','medium','large'].includes(config.widgetFamily) ? config.widgetFamily : 'large';
+const path = name => fm.joinPath(dir, 'deb-v2-' + name);
 const widget = new ListWidget();
-if (!accessory) { widget.backgroundColor = new Color('#f5f3ed'); widget.setPadding(10,12,10,12); }
+widget.backgroundColor = new Color('#f5f3ed');
+widget.setPadding(0,0,0,0);
 widget.refreshAfterDate = new Date(Date.now()+30*60*1000);
-function valid(data) { return data && data.editions && data.editions[0] && data.editions[0].articles && data.editions[0].articles[0] && data.sample_date; }
-async function readData() {
-  try {
-    const req = new Request(`${BASE_URL}/data/widget.json?t=${Date.now()}`); req.timeoutInterval=10;
-    const data = await req.loadJSON(); if (!valid(data)) throw new Error('Invalid data');
-    fm.writeString(cachePath,JSON.stringify(data)); return {data,cached:false};
-  } catch (_) { try { const data=JSON.parse(fm.readString(cachePath)); if(valid(data)) return {data,cached:true}; } catch (_) {} return {data:null,cached:false}; }
+async function json(url) { const r=new Request(url); r.timeoutInterval=10; return await r.loadJSON(); }
+function nzParts() {
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Pacific/Auckland',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+  const p={}; for(const v of parts) p[v.type]=v.value;
+  return {date:`${p.year}-${p.month}-${p.day}`,hour:Number(p.hour)};
 }
-function add(value,size,bold) { const t=widget.addText(value); t.font=bold?Font.boldSystemFont(size):Font.systemFont(size); if(!accessory)t.textColor=new Color('#252923'); return t; }
-const result=await readData();
-if (!result.data) { add('Daily English Brief',14,true); if(family!=='accessoryInline')add('Connect to the internet once.',11,false); }
-else {
-  let edition=result.data.editions[0], article=edition.articles[0], slot='morning';
-  if (result.data.mode==='real') {
-    let hour; try { hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Pacific/Auckland',hour:'2-digit',hourCycle:'h23'}).format(new Date())); } catch (_) { hour=new Date().getHours(); }
-    const nzDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Pacific/Auckland',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-    if (hour<7) { edition=result.data.editions.find(e=>e.date<nzDate) || edition; slot='evening'; }
-    else if (hour>=17) slot='evening';
-    article=edition.articles.find(a=>a.id.endsWith('-'+slot)) || edition.articles[0];
-  }
-  widget.url=`${BASE_URL}/?date=${encodeURIComponent(edition.date)}#examples-${encodeURIComponent(article.id)}`;
-  if(family==='accessoryInline') add(article.title,12,false);
-  else if(family==='accessoryCircular') add('DAILY\nBRIEF',11,true);
-  else if(family==='accessoryRectangular') { add(result.cached?'DAILY BRIEF · SAVED':'DAILY ENGLISH BRIEF',9,true); const t=add(article.title,12,true);t.lineLimit=2; if(article.vocabulary && article.vocabulary[0]) add(article.vocabulary[0].phrase,10,false); }
-  else {
-    const large=['large','extraLarge','extraLargePortrait'].includes(family); let picture=null;
-    if(large) {
-      const imagePath=fm.joinPath(fm.documentsDirectory(),`daily-brief-${article.id}.png`);
-      try { const imageUrl=result.data.mode==='real' ? `${BASE_URL}/published/${encodeURIComponent(edition.date)}/widget-${slot}.png` : `${BASE_URL}/widget.png`; const req=new Request(`${imageUrl}?v=${Date.now()}`); req.timeoutInterval=10; picture=await req.loadImage(); fm.writeImage(imagePath,picture); }
-      catch (_) { try { picture=fm.readImage(imagePath); } catch (_) {} }
-    }
-    if(picture) { widget.setPadding(0,0,0,0); widget.backgroundImage=picture; }
-    else { add(`DAILY ENGLISH BRIEF · ${edition.date}${result.cached?' · SAVED':''}`,9,true);widget.addSpacer(4);const title=add(article.title,15,true);title.lineLimit=2;widget.addSpacer(5);const body=add(article.paragraph,10,false);body.lineLimit=0;body.minimumScaleFactor=0.7;widget.addSpacer(4);add('Explore Examples →',10,true); }
-  }
+let item=null, picture=null;
+try {
+  const data=await json(`${BASE}/data/widget.json?t=${Date.now()}`);
+  const now=nzParts();
+  const editions=data.editions || [];
+  let edition=now.hour<7 ? editions.find(e=>e.date<now.date) : editions.find(e=>e.date===now.date);
+  edition=edition || editions[0];
+  if(!edition) throw new Error('No edition');
+  const slot=now.hour<7 || now.hour>=17 ? 'evening' : 'morning';
+  const article=edition.articles.find(a=>a.id.endsWith('-'+slot)) || edition.articles[0];
+  const spec=article.widget_images && article.widget_images[family];
+  if(!spec || !spec.path || !Array.isArray(spec.size)) throw new Error('No image');
+  // Paths are supplied by the same project; never load executable code.
+  if(!/^published\/\d{4}-\d{2}-\d{2}\/widget-(morning|evening)-(small|medium|large)\.png$/.test(spec.path)) throw new Error('Invalid image path');
+  const req=new Request(`${BASE}/${spec.path}?t=${Date.now()}`);req.timeoutInterval=10;
+  picture=await req.loadImage();
+  item={url:`${BASE}/?date=${encodeURIComponent(edition.date)}#examples-${encodeURIComponent(article.id)}`,size:spec.size,image:family+'-'+edition.date+'-'+slot+'.png'};
+  fm.writeImage(path(item.image),picture);
+  fm.writeString(path(family+'.json'),JSON.stringify(item));
+} catch (_) {
+  try { item=JSON.parse(fm.readString(path(family+'.json'))); picture=fm.readImage(path(item.image)); } catch (_) {}
+}
+if(picture && item) {
+  widget.url=item.url;
+  const image=widget.addImage(picture);
+  image.imageSize=new Size(item.size[0],item.size[1]);
+  image.applyFittingContentMode();
+  image.centerAlignImage();
+} else {
+  widget.setPadding(16,16,16,16);
+  const t=widget.addText('Daily English Brief\nConnect to the internet once.');
+  t.font=Font.systemFont(12);t.textColor=new Color('#405c4d');
 }
 if(config.runsInWidget) { Script.setWidget(widget); Script.complete(); }
 else { await widget.presentLarge(); Script.complete(); }

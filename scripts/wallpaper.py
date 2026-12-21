@@ -88,11 +88,13 @@ def render(article, widget=False):
     out=io.BytesIO(); image.save(out,format='PNG'); return out.getvalue()
 
 
-def render_widget(article):
+def render_widget(article, family="large", date="", slot=""):
+    if family not in ("small", "medium", "large"): raise ValueError("Unknown widget size")
     """Render the large widget independently, fitting full text before truncating."""
-    canvas=Image.new('RGB',(1024,1024),'#f5f3ed'); d=ImageDraw.Draw(canvas)
-    left,right=42,982
-    title_font=f(BOLD,46); header=f(BOLD,25); footer=f(BOLD,27)
+    width,height={'small':(486,486),'medium':(1032,486),'large':(1032,1098)}[family]
+    canvas=Image.new('RGB',(width,height),'#f5f3ed'); d=ImageDraw.Draw(canvas)
+    left,right=48,width-48
+    title_font=f(BOLD,38 if family=='small' else 46); header=f(BOLD,21 if family=='small' else 24); footer=f(BOLD,22 if family=='small' else 26)
     def wrap_title(value):
         lines=[]; line=''
         for word in value.split():
@@ -102,18 +104,22 @@ def render_widget(article):
         if line: lines.append(line)
         return lines
     titles=wrap_title(article['title'])
-    if len(titles)>3:
-        titles=titles[:3];titles[-1]=titles[-1].rstrip(' .')+'…'
-    d.text((left,32),'DAILY ENGLISH BRIEF',font=header,fill=GREEN)
-    y=73
-    for line in titles: d.text((left,y),line,font=title_font,fill=INK);y+=55
+    max_title=3 if family=='small' else 2
+    if len(titles)>max_title:
+        titles=titles[:max_title];titles[-1]=titles[-1].rstrip(' .')+'…'
+    source=article.get('source',{}).get('name','SOURCE')
+    label=(date+'  ·  '+slot.upper()+'  ·  '+source).strip(' ·')
+    while d.textlength(label,font=header)>right-left and len(label)>4:label=label[:-2]+'…'
+    d.text((left,35),label,font=header,fill=GREEN)
+    y=72
+    for line in titles: d.text((left,y),line,font=title_font,fill=INK);y+=50 if family=='small' else 55
     y+=13;d.line((left,y,right,y),fill='#a8b2a3',width=2);y+=19
     paragraph=article['paragraph']; spans=[]
     for item in article.get('vocabulary',[]):
         surface=item.get('surface') or item.get('phrase','')
         if not surface: continue
         spans.extend((m.start(),m.end()) for m in re.finditer(r'(?<!\w)'+re.escape(surface)+r'(?!\w)',paragraph,re.I))
-    bottom=925
+    bottom=height-82
     def layout(size):
         normal,strong=f(REG,size),f(BOLD,size); rows=[];row=[];x=left; line_height=round(size*1.28)
         for m in re.finditer(r'\S+\s*',paragraph):
@@ -129,7 +135,7 @@ def render_widget(article):
         if row:rows.append(row)
         return normal,strong,rows,line_height
     chosen=None
-    for size in range(40,25,-1):
+    for size in range(40 if family=="large" else 34,25,-1):
         candidate=layout(size)
         if candidate and y+len(candidate[2])*candidate[3]<=bottom:chosen=candidate;break
     if chosen is None:
@@ -148,5 +154,5 @@ def render_widget(article):
             if marked:d.rectangle((int(x),y+3,int(x+width),y+line_height-4),fill=SAGE)
             d.text((x,y),value,font=strong if marked else normal,fill=INK)
         y+=line_height
-    d.text((left,962),'EXPLORE EXAMPLES  →',font=footer,fill=GREEN)
+    d.text((left,height-53),'EXPLORE EXAMPLES  →',font=footer,fill=GREEN)
     out=io.BytesIO();canvas.save(out,format='PNG');return out.getvalue()
