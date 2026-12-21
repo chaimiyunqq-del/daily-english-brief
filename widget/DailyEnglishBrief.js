@@ -1,62 +1,79 @@
-// Install once. News, images, layout and links are supplied by your own HTTPS site.
+// Daily English Brief: native text widget. No image or API key is required.
 const BASE = 'https://chaimiyunqq-del.github.io/daily-english-brief';
 const fm = FileManager.local();
-const dir = fm.documentsDirectory();
-const rawFamily=config.widgetFamily || 'large';
-const accessory=rawFamily.startsWith('accessory');
-const family = ['small','medium','large'].includes(rawFamily) ? rawFamily : 'large';
-const path = name => fm.joinPath(dir, 'deb-v2-' + name);
+const cache = fm.joinPath(fm.documentsDirectory(), 'daily-english-brief-native-v1.json');
+const family = config.widgetFamily || 'large';
+const accessory = family.startsWith('accessory');
 const widget = new ListWidget();
-widget.backgroundColor = new Color('#f5f3ed');
-widget.setPadding(0,0,0,0);
-widget.refreshAfterDate = new Date(Date.now()+30*60*1000);
-async function json(url) { const r=new Request(url); r.timeoutInterval=10; return await r.loadJSON(); }
-function nzParts() {
-  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Pacific/Auckland',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
-  const p={}; for(const v of parts) p[v.type]=v.value;
-  return {date:`${p.year}-${p.month}-${p.day}`,hour:Number(p.hour)};
+widget.refreshAfterDate = new Date(Date.now() + 30 * 60 * 1000);
+if (!accessory) {
+  widget.backgroundColor = new Color('#f5f3ed');
+  widget.setPadding(14, 14, 14, 14);
 }
-let item=null, picture=null;
+function nzNow() {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Pacific/Auckland', year: 'numeric', month: '2-digit',
+    day: '2-digit', hour: '2-digit', hourCycle: 'h23'
+  }).formatToParts(new Date());
+  const p = {}; for (const part of parts) p[part.type] = part.value;
+  return { date: `${p.year}-${p.month}-${p.day}`, hour: Number(p.hour) };
+}
+function selectArticle(data) {
+  const now = nzNow(), editions = data && data.editions;
+  if (!Array.isArray(editions) || !editions.length) throw new Error('No editions');
+  const edition = (now.hour < 7 ? editions.find(e => e.date < now.date) : editions.find(e => e.date === now.date)) || editions[0];
+  if (!Array.isArray(edition.articles) || !edition.articles.length) throw new Error('No articles');
+  const slot = now.hour < 7 || now.hour >= 17 ? 'evening' : 'morning';
+  const article = edition.articles.find(a => typeof a.id === 'string' && a.id.endsWith('-' + slot)) || edition.articles[0];
+  if (!article || !article.id || !article.title || !article.paragraph) throw new Error('Invalid article');
+  return { date: edition.date, article };
+}
+let selected = null;
 try {
-  const data=await json(`${BASE}/data/widget.json?t=${Date.now()}`);
-  const now=nzParts();
-  const editions=data.editions || [];
-  let edition=now.hour<7 ? editions.find(e=>e.date<now.date) : editions.find(e=>e.date===now.date);
-  edition=edition || editions[0];
-  if(!edition) throw new Error('No edition');
-  const slot=now.hour<7 || now.hour>=17 ? 'evening' : 'morning';
-  const article=edition.articles.find(a=>a.id.endsWith('-'+slot)) || edition.articles[0];
-  if (accessory) {
-    item={url:`${BASE}/?date=${encodeURIComponent(edition.date)}#examples-${encodeURIComponent(article.id)}`,title:article.title};
-    fm.writeString(path('accessory.json'),JSON.stringify(item));
-  } else {
-  const spec=article.widget_images && article.widget_images[family];
-  if(!spec || !spec.path || !Array.isArray(spec.size)) throw new Error('No image');
-  // Paths are supplied by the same project; never load executable code.
-  if(!/^published\/\d{4}-\d{2}-\d{2}\/widget-(morning|evening)-(small|medium|large)\.png$/.test(spec.path)) throw new Error('Invalid image path');
-  const req=new Request(`${BASE}/${spec.path}?t=${Date.now()}`);req.timeoutInterval=10;
-  picture=await req.loadImage();
-  item={url:`${BASE}/?date=${encodeURIComponent(edition.date)}#examples-${encodeURIComponent(article.id)}`,size:spec.size,image:family+'-'+edition.date+'-'+slot+'.png'};
-  fm.writeImage(path(item.image),picture);
-  fm.writeString(path(family+'.json'),JSON.stringify(item));
-  }
+  const request = new Request(`${BASE}/data/widget.json?t=${Date.now()}`);
+  request.timeoutInterval = 10;
+  const data = await request.loadJSON();
+  selected = selectArticle(data);
+  fm.writeString(cache, JSON.stringify(data));
 } catch (_) {
-  try { item=JSON.parse(fm.readString(path(accessory?'accessory.json':family+'.json'))); if(!accessory) picture=fm.readImage(path(item.image)); } catch (_) {}
+  try { selected = selectArticle(JSON.parse(fm.readString(cache))); } catch (_) {}
 }
-if(accessory && item) {
-  widget.url=item.url;
-  const t=widget.addText(rawFamily==='accessoryCircular'?'DAILY BRIEF':item.title);
-  t.font=Font.boldSystemFont(rawFamily==='accessoryInline'?11:12); t.lineLimit=rawFamily==='accessoryRectangular'?2:1;
-} else if(picture && item) {
-  widget.url=item.url;
-  const image=widget.addImage(picture);
-  image.imageSize=new Size(item.size[0],item.size[1]);
-  image.applyFittingContentMode();
-  image.centerAlignImage();
+function add(container, value, size, bold, color) {
+  const text = container.addText(value);
+  text.font = bold ? Font.boldSystemFont(size) : Font.systemFont(size);
+  if (!accessory) text.textColor = new Color(color || '#252923');
+  return text;
+}
+if (!selected) {
+  add(widget, 'Daily English Brief', 13, true, '#405c4d');
+  if (family !== 'accessoryInline') add(widget, 'Connect to the internet once.', 11, false, '#405c4d');
 } else {
-  widget.setPadding(16,16,16,16);
-  const t=widget.addText('Daily English Brief\nConnect to the internet once.');
-  t.font=Font.systemFont(12);t.textColor=new Color('#405c4d');
+  const article = selected.article;
+  widget.url = `${BASE}/?date=${encodeURIComponent(selected.date)}#examples-${encodeURIComponent(article.id)}`;
+  if (accessory) {
+    const text = add(widget, family === 'accessoryCircular' ? 'DAILY BRIEF' : article.title, 12, true);
+    text.lineLimit = family === 'accessoryRectangular' ? 2 : 1;
+  } else {
+    const stack = widget.addStack();
+    stack.layoutVertically();
+    const slot = article.id.endsWith('-evening') ? 'EVENING' : 'MORNING';
+    const source = article.source && article.source.name ? article.source.name : '';
+    const label = add(stack, `${selected.date} · ${slot}${source ? ' · ' + source : ''}`, 9, true, '#405c4d');
+    label.lineLimit = 1;
+    stack.addSpacer(4);
+    const title = add(stack, article.title, family === 'small' ? 13 : 14, true);
+    title.lineLimit = family === 'small' ? 3 : 2;
+    title.minimumScaleFactor = 0.85;
+    stack.addSpacer(4);
+    const body = add(stack, article.paragraph, 12, false);
+    body.lineLimit = family === 'large' ? 0 : family === 'medium' ? 4 : 3;
+    body.minimumScaleFactor = family === 'large' ? 0.8 : 1;
+    if (family !== 'small') {
+      stack.addSpacer(4);
+      const footer = add(stack, 'Explore Examples →', 9, true, '#405c4d');
+      footer.lineLimit = 1;
+    }
+  }
 }
-if(config.runsInWidget) { Script.setWidget(widget); Script.complete(); }
+if (config.runsInWidget) { Script.setWidget(widget); Script.complete(); }
 else { await widget.presentLarge(); Script.complete(); }
