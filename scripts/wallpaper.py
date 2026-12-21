@@ -12,6 +12,7 @@ KO=os.environ.get('BRIEF_FONT_KOREAN','/System/Library/Fonts/AppleSDGothicNeo.tt
 INK='#252923'; GREEN='#405c4d'; SAGE='#D5E4C9'
 def f(path,size): return ImageFont.truetype(path,size)
 def render(article, widget=False):
+    if widget: return render_widget(article)
     image=Image.new('RGB',(W,H),'#f5f3ed'); d=ImageDraw.Draw(image)
     paragraph=article['paragraph']; entries=article['vocabulary']; spans=[]
     for item in entries:
@@ -70,12 +71,6 @@ def render(article, widget=False):
             if marked: d.rectangle((int(x),y+4,int(x+width),y+lh-5),fill=SAGE)
             d.text((x,y),text,font=ft,fill=INK)
         y+=lh
-    if widget:
-        box=image.crop((LEFT-20,TOP-20,RIGHT+20,y+10))
-        box.thumbnail((1000,1000),Image.Resampling.LANCZOS)
-        canvas=Image.new('RGB',(1024,1024),'#f5f3ed')
-        canvas.paste(box,((1024-box.width)//2,12))
-        out=io.BytesIO();canvas.save(out,format='PNG');return out.getvalue()
     y+=12
     if listrows:
         d.text((LEFT,y),'WORDS & EXPRESSIONS',font=small,fill=GREEN); y+=32
@@ -91,3 +86,67 @@ def render(article, widget=False):
         if d.textlength(label,font=sourcefont)>RIGHT-LEFT: raise ValueError('Source line too long')
         d.text((LEFT,2270),label,font=sourcefont,fill=GREEN)
     out=io.BytesIO(); image.save(out,format='PNG'); return out.getvalue()
+
+
+def render_widget(article):
+    """Render the large widget independently, fitting full text before truncating."""
+    canvas=Image.new('RGB',(1024,1024),'#f5f3ed'); d=ImageDraw.Draw(canvas)
+    left,right=42,982
+    title_font=f(BOLD,46); header=f(BOLD,25); footer=f(BOLD,27)
+    def wrap_title(value):
+        lines=[]; line=''
+        for word in value.split():
+            trial=(line+' '+word).strip()
+            if d.textlength(trial,font=title_font)>right-left and line: lines.append(line);line=word
+            else: line=trial
+        if line: lines.append(line)
+        return lines
+    titles=wrap_title(article['title'])
+    if len(titles)>3:
+        titles=titles[:3];titles[-1]=titles[-1].rstrip(' .')+'…'
+    d.text((left,32),'DAILY ENGLISH BRIEF',font=header,fill=GREEN)
+    y=73
+    for line in titles: d.text((left,y),line,font=title_font,fill=INK);y+=55
+    y+=13;d.line((left,y,right,y),fill='#a8b2a3',width=2);y+=19
+    paragraph=article['paragraph']; spans=[]
+    for item in article.get('vocabulary',[]):
+        surface=item.get('surface') or item.get('phrase','')
+        if not surface: continue
+        spans.extend((m.start(),m.end()) for m in re.finditer(r'(?<!\w)'+re.escape(surface)+r'(?!\w)',paragraph,re.I))
+    bottom=925
+    def layout(size):
+        normal,strong=f(REG,size),f(BOLD,size); rows=[];row=[];x=left; line_height=round(size*1.28)
+        for m in re.finditer(r'\S+\s*',paragraph):
+            token=m.group().rstrip();space=m.group()[len(token):]
+            cuts=sorted({0,len(token)} | {v-m.start() for a,b in spans for v in (a,b) if m.start()<v<m.start()+len(token)})
+            parts=[(token[i:j],any(a<=m.start()+i<b for a,b in spans)) for i,j in zip(cuts,cuts[1:])]
+            width=sum(d.textlength(t,font=strong if marked else normal) for t,marked in parts)
+            if width>right-left:return None
+            if x+width>right: rows.append(row);row=[];x=left
+            for value,marked in parts:
+                width=d.textlength(value,font=strong if marked else normal);row.append((x,value,marked,width));x+=width
+            x+=d.textlength(space,font=normal)
+        if row:rows.append(row)
+        return normal,strong,rows,line_height
+    chosen=None
+    for size in range(40,25,-1):
+        candidate=layout(size)
+        if candidate and y+len(candidate[2])*candidate[3]<=bottom:chosen=candidate;break
+    if chosen is None:
+        chosen=layout(26)
+        if chosen is None: raise ValueError('Widget contains a word too wide to render')
+        normal,strong,rows,line_height=chosen
+        rows=rows[:max(1,(bottom-y)//line_height)]
+        # Make truncation explicit; full paragraph remains available on the linked page.
+        row=rows[-1];ellipsis_width=d.textlength('…',font=normal)
+        while row and row[-1][0]+row[-1][3]+ellipsis_width>right:row.pop()
+        x=row[-1][0]+row[-1][3] if row else left
+        row.append((x,'…',False,ellipsis_width));chosen=normal,strong,rows,line_height
+    normal,strong,rows,line_height=chosen
+    for row in rows:
+        for x,value,marked,width in row:
+            if marked:d.rectangle((int(x),y+3,int(x+width),y+line_height-4),fill=SAGE)
+            d.text((x,y),value,font=strong if marked else normal,fill=INK)
+        y+=line_height
+    d.text((left,962),'EXPLORE EXAMPLES  →',font=footer,fill=GREEN)
+    out=io.BytesIO();canvas.save(out,format='PNG');return out.getvalue()

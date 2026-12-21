@@ -9,6 +9,7 @@ if out.exists():shutil.rmtree(out)
 out.mkdir(parents=True)
 for name in ('index.html','app.js','style.css','status.html','status.js'):shutil.copy2(ROOT/name,out/name)
 (out/'data').mkdir();shutil.copytree(ROOT/'assets',out/'assets')
+shutil.copytree(ROOT/'widget',out/'widget')
 today=datetime.date.fromisoformat(os.environ['BRIEF_SAMPLE_DATE']) if os.environ.get('BRIEF_SAMPLE_DATE') else datetime.datetime.now(ZoneInfo('Pacific/Auckland')).date()
 root=ROOT/'published';editions=[]
 if root.exists():

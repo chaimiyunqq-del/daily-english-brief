@@ -1,0 +1,32 @@
+name: One-time example preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation fonts-noto-cjk
+      - run: python -m pip install 'Pillow==11.3.0'
+      - name: Add examples to existing edition
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BRIEF_FONT_REGULAR: /usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf
+          BRIEF_FONT_BOLD: /usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf
+          BRIEF_FONT_KOREAN: /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+        run: |
+          DAY=$(TZ=Pacific/Auckland date +%F)
+          test -f "published/$DAY/edition.json"
+          python scripts/backfill_examples.py "published/$DAY"
+          mkdir -p /tmp/example-preview
+          cp "published/$DAY/edition.json" "published/$DAY/widget-morning.png" "published/$DAY/widget-evening.png" /tmp/example-preview/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: example-preview
+          path: /tmp/example-preview/

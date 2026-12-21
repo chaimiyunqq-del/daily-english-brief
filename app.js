@@ -6,9 +6,10 @@
   function highlightedParagraph(content, vocabulary) {
     const p = document.createElement('p'); p.className = 'paragraph';
     const phrases = vocabulary.map(v => v.surface || v.phrase).filter(Boolean).sort((a,b) => b.length-a.length);
-    const pattern = phrases.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const pattern = phrases.map(escapeRegex).join('|');
     if (!pattern) { p.textContent = content; return p; }
-    const regex = new RegExp(pattern, 'gi'); let end = 0; let match;
+    const regex = new RegExp(`(?<![A-Za-z0-9_])(?:${pattern})(?![A-Za-z0-9_])`, 'gi'); let end = 0; let match;
     while ((match = regex.exec(content))) { p.append(document.createTextNode(content.slice(end, match.index))); p.append(text('mark', match[0])); end = match.index + match[0].length; }
     p.append(document.createTextNode(content.slice(end))); return p;
   }
@@ -30,6 +31,24 @@
     toggle.setAttribute('aria-controls',translation.id); toggle.addEventListener('click', () => { translation.hidden = !translation.hidden; toggle.setAttribute('aria-expanded', String(!translation.hidden)); toggle.textContent = translation.hidden ? '한국어 해석 보기' : '한국어 해석 숨기기'; });
     actions.append(copy,toggle); card.append(actions, translation, text('div','WORDS & EXPRESSIONS','section-label'));
     const vocab = document.createElement('div'); vocab.className = 'vocab'; [...article.vocabulary].sort((a,b) => article.paragraph.toLowerCase().indexOf((a.surface || a.phrase).toLowerCase()) - article.paragraph.toLowerCase().indexOf((b.surface || b.phrase).toLowerCase())).forEach(item => { const row = document.createElement('div'); row.append(text('strong',item.phrase),text('span',item.meaning)); vocab.append(row); }); card.append(vocab);
+    const examples = document.createElement('section'); examples.className = 'examples'; examples.id = `examples-${article.id}`;
+    examples.append(text('div', 'MORE EXAMPLES', 'section-label'));
+    let available = 0;
+    for (const item of article.vocabulary) {
+      const rows = Array.isArray(item.examples) ? item.examples.filter(e => e && typeof e.english === 'string' && typeof e.translation === 'string') : [];
+      if (!rows.length) continue;
+      available++;
+      const details = document.createElement('details'); details.className = 'example-group';
+      details.append(text('summary', `${item.phrase} · ${item.meaning}`));
+      for (const example of rows) {
+        const entry = document.createElement('div'); entry.className = 'example-entry';
+        const en = highlightedParagraph(example.english, [item]); en.className = 'example-english';
+        entry.append(en, text('p', example.translation, 'example-korean')); details.append(entry);
+      }
+      examples.append(details);
+    }
+    if (!available) examples.append(text('p', '응용 예문을 준비 중입니다.', 'example-korean'));
+    card.append(examples);
     const source = text('p', article.source ? `원문 발췌 · 출처: ${article.source.name} · 원문 제목: ${article.source.original_headline || article.title} · 발행: ${article.source.published} · 번역 생성: ${article.generated_at || '확인되지 않음'} ` : '가상 학습 예시 · 실제 기사와 출처가 없습니다.', 'source');
     if (article.source) { try { const url = new URL(article.source.url); if (url.protocol === 'https:') { const link = text('a','원문 기사 보기 ↗'); link.href=url.href; link.target='_blank'; link.rel='noopener noreferrer'; source.append(link); } } catch (_) {} }
     if (article.wallpaper) { const link = text('a',' · 배경화면 PNG'); link.href=article.wallpaper; source.append(link); }
@@ -37,7 +56,7 @@
   }
   async function init() {
     try {
-      const response = await fetch('data/briefs.json', { cache: 'no-cache' }); if (!response.ok) throw new Error('데이터를 불러오지 못했습니다.');
+      const response = await fetch(`data/briefs.json?t=${Date.now()}`, { cache: 'no-store' }); if (!response.ok) throw new Error('데이터를 불러오지 못했습니다.');
       const data = await response.json(); const editions = data.editions.sort((a,b) => b.date.localeCompare(a.date)); if (!editions.length) throw new Error('표시할 에디션이 없습니다.');
       const select = $('#date-select'); editions.forEach(edition => { const option = text('option', edition.date); option.value = edition.date; select.append(option); });
       const params = new URLSearchParams(location.search); const requested = params.get('date');
