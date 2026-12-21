@@ -17,27 +17,97 @@
         {
           "phrase": "chemical makeup",
           "surface": "chemical makeup",
-          "meaning": "화학적 구성"
+          "meaning": "화학적 구성",
+          "examples": [
+            {
+              "english": "The chemical makeup of the soil determines which plants will thrive.",
+              "translation": "토양의 화학적 구성은 어떤 식물이 잘 자랄지를 결정합니다."
+            },
+            {
+              "english": "Scientists are analyzing the chemical makeup of the new synthetic material.",
+              "translation": "과학자들은 새로운 합성 물질의 화학적 구성을 분석하고 있습니다."
+            },
+            {
+              "english": "Understanding the chemical makeup of water is essential for environmental studies.",
+              "translation": "물의 화학적 구성을 이해하는 것은 환경 연구에 필수적입니다."
+            }
+          ]
         },
         {
           "phrase": "came to an end",
           "surface": "came to an end",
-          "meaning": "끝나다, 종료되다"
+          "meaning": "끝나다, 종료되다",
+          "examples": [
+            {
+              "english": "The long meeting finally came to an end after three hours.",
+              "translation": "긴 회의가 3시간 만에 드디어 끝났습니다."
+            },
+            {
+              "english": "Their summer vacation came to an end yesterday.",
+              "translation": "그들의 여름 휴가가 어제로 끝났습니다."
+            },
+            {
+              "english": "Their long journey came to an end at the coast.",
+              "translation": "그들의 긴 여정은 해안에서 끝이 났다."
+            }
+          ]
         },
         {
           "phrase": "out of fuel",
           "surface": "out of fuel",
-          "meaning": "연료가 떨어진"
+          "meaning": "연료가 떨어진",
+          "examples": [
+            {
+              "english": "We ran out of fuel just a few miles from the gas station.",
+              "translation": "주유소에서 불과 몇 마일 떨어진 곳에서 연료가 떨어졌습니다."
+            },
+            {
+              "english": "The backup generator is out of fuel, so we need to refill it.",
+              "translation": "비상 발전기에 연료가 떨어졌으니 다시 채워야 합니다."
+            },
+            {
+              "english": "The aircraft was forced to land because it was out of fuel.",
+              "translation": "그 항공기는 연료가 떨어져서 비상 착륙해야 했습니다."
+            }
+          ]
         },
         {
           "phrase": "notable features",
           "surface": "notable features",
-          "meaning": "주목할 만한 특징"
+          "meaning": "주목할 만한 특징",
+          "examples": [
+            {
+              "english": "One of the notable features of this phone is its long battery life.",
+              "translation": "이 휴대폰의 주목할 만한 특징 중 하나는 긴 배터리 수명입니다."
+            },
+            {
+              "english": "The building has several notable features, including a glass roof.",
+              "translation": "그 건물은 유리 지붕을 포함하여 몇 가지 주목할 만한 특징이 있습니다."
+            },
+            {
+              "english": "We discussed the notable features of the new software update.",
+              "translation": "우리는 새로운 소프트웨어 업데이트의 주목할 만한 특징들에 대해 논의했습니다."
+            }
+          ]
         },
         {
           "phrase": "heat-sensitive camera",
           "surface": "heat-sensitive camera",
-          "meaning": "열 감지 카메라"
+          "meaning": "열 감지 카메라",
+          "examples": [
+            {
+              "english": "The rescue team used a heat-sensitive camera to find the lost hiker.",
+              "translation": "구조대는 길을 잃은 등산객을 찾기 위해 열감지 카메라를 사용했습니다."
+            },
+            {
+              "english": "A heat-sensitive camera can detect leaks in the insulation.",
+              "translation": "열감지 카메라는 단열재의 누출을 감지할 수 있습니다."
+            },
+            {
+              "english": "Security guards monitor the perimeter with a heat-sensitive camera at night.",
+              "translation": "경비원들은 밤에 열감지 카메라로 외곽을 감시합니다."
+            }
+          ]
         }
       ],
       "sample": false,
@@ -59,32 +129,103 @@
         {
           "phrase": "magnitude 7.1 earthquake",
           "surface": "magnitude 7.1 earthquake",
-          "meaning": "규모 7.1 지진"
+          "meaning": "규모 7.1 지진",
+          "examples": [
+            {
+              "english": "A magnitude 7.1 earthquake struck the coastal region this morning.",
+              "translation": "오늘 아침 해안 지역에 규모 7.1의 지진이 발생했습니다."
+            },
+            {
+              "english": "The city is still recovering from the magnitude 7.1 earthquake.",
+              "translation": "그 도시는 여전히 규모 7.1 지진의 피해에서 회복 중입니다."
+            },
+            {
+              "english": "Experts are studying the data from the magnitude 7.1 earthquake.",
+              "translation": "전문가들은 규모 7.1 지진에서 얻은 데이터를 연구하고 있습니다."
+            }
+          ]
         },
         {
           "phrase": "some damage is possible",
           "surface": "some damage is possible",
-          "meaning": "일부 피해가 발생할 가능성이 있다"
+          "meaning": "일부 피해가 발생할 가능성이 있다",
+          "examples": [
+            {
+              "english": "Given the storm's intensity, some damage is possible in low-lying areas.",
+              "translation": "폭풍의 강도를 고려할 때 저지대 지역에 약간의 피해가 발생할 가능성이 있습니다."
+            },
+            {
+              "english": "While the building is sturdy, some damage is possible during high winds.",
+              "translation": "건물은 튼튼하지만 강풍이 불면 약간의 피해가 발생할 수 있습니다."
+            },
+            {
+              "english": "If the temperature drops further, some damage is possible to the crops.",
+              "translation": "기온이 더 떨어지면 농작물에 약간의 피해가 발생할 가능성이 있습니다."
+            }
+          ]
         },
         {
           "phrase": "fatalities are unlikely",
           "surface": "fatalities are unlikely",
-          "meaning": "사망자가 발생할 가능성이 낮다"
+          "meaning": "사망자가 발생할 가능성이 낮다",
+          "examples": [
+            {
+              "english": "Due to the early warning system, fatalities are unlikely in this incident.",
+              "translation": "조기 경보 시스템 덕분에 이번 사건에서 사망자가 발생할 가능성은 낮습니다."
+            },
+            {
+              "english": "The fire was contained quickly, so fatalities are unlikely.",
+              "translation": "화재가 신속하게 진압되었기 때문에 사망자가 발생할 가능성은 낮습니다."
+            },
+            {
+              "english": "Since the train was moving slowly, fatalities are unlikely.",
+              "translation": "기차가 천천히 움직이고 있었기 때문에 사망자가 발생할 가능성은 낮습니다."
+            }
+          ]
         },
         {
           "phrase": "relatively localized",
           "surface": "relatively localized",
-          "meaning": "비교적 국지적인"
+          "meaning": "비교적 국지적인",
+          "examples": [
+            {
+              "english": "The heavy rainfall was relatively localized to the northern mountains.",
+              "translation": "폭우는 북쪽 산악 지역에 비교적 국지적으로 내렸습니다."
+            },
+            {
+              "english": "The technical issue appears to be relatively localized to one server.",
+              "translation": "기술적인 문제는 하나의 서버에 비교적 국지적으로 발생한 것으로 보입니다."
+            },
+            {
+              "english": "The outbreak of the disease remained relatively localized.",
+              "translation": "그 질병의 발병은 비교적 국지적인 상태로 유지되었습니다."
+            }
+          ]
         },
         {
           "phrase": "may follow",
           "surface": "may follow",
-          "meaning": "뒤따를 수 있다"
+          "meaning": "뒤따를 수 있다",
+          "examples": [
+            {
+              "english": "After the main tremor, several aftershocks may follow.",
+              "translation": "본진 이후에 몇 차례의 여진이 뒤따를 수 있습니다."
+            },
+            {
+              "english": "If you accept this offer, a formal contract may follow.",
+              "translation": "이 제안을 수락하시면 정식 계약서가 뒤따를 수 있습니다."
+            },
+            {
+              "english": "The initial announcement was brief, but more details may follow.",
+              "translation": "초기 발표는 간략했지만 더 자세한 내용이 뒤따를 수 있습니다."
+            }
+          ]
         }
       ],
       "sample": false,
       "generated_at": "2026-12-21T16:46:22.097776+00:00"
     }
   ],
-  "generated_at": "2026-12-21T16:46:22.097776+00:00"
+  "generated_at": "2026-12-21T16:46:22.097776+00:00",
+  "examples_updated_at": "2026-12-21T21:33:26.713325+00:00"
 }
