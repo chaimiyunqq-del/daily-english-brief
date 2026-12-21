@@ -25,8 +25,9 @@ jobs:
           BRIEF_FONT_KOREAN: /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
         run: python scripts/two_news_trial.py
       - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
         with:
           name: two-news-review
           path: trial-two-output/
           retention-days: 3
-          if-no-files-found: error
+          if-no-files-found: warn
