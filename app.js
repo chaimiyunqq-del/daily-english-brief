@@ -22,7 +22,7 @@
   function articleCard(article, date, index) {
     const card = document.createElement('article'); card.className = 'article'; card.id = article.id;
     const top = document.createElement('div'); top.className = 'article-top'; top.append(text('span', String(index + 1).padStart(2, '0'), 'article-number'), text('span', article.category));
-    card.append(top, text('h3', article.title), text('div', `${dateLabel(date)}  /  ${article.source ? 'AI 학습용 요약' : 'SAMPLE'}`, 'article-meta'), highlightedParagraph(article.paragraph, article.vocabulary));
+    card.append(top, text('h3', article.title), text('div', `${dateLabel(date)}  /  ${article.source ? '원문 발췌 · AI 번역' : 'SAMPLE'}`, 'article-meta'), highlightedParagraph(article.paragraph, article.vocabulary));
     const actions = document.createElement('div'); actions.className = 'article-actions';
     const copy = text('button', '영어 문단 복사', 'action'); copy.type = 'button'; copy.addEventListener('click', () => copyParagraph(article.paragraph, copy));
     const toggle = text('button', '한국어 해석 보기', 'action'); toggle.type = 'button'; toggle.setAttribute('aria-expanded','false');
@@ -30,7 +30,7 @@
     toggle.setAttribute('aria-controls',translation.id); toggle.addEventListener('click', () => { translation.hidden = !translation.hidden; toggle.setAttribute('aria-expanded', String(!translation.hidden)); toggle.textContent = translation.hidden ? '한국어 해석 보기' : '한국어 해석 숨기기'; });
     actions.append(copy,toggle); card.append(actions, translation, text('div','WORDS & EXPRESSIONS','section-label'));
     const vocab = document.createElement('div'); vocab.className = 'vocab'; [...article.vocabulary].sort((a,b) => article.paragraph.toLowerCase().indexOf((a.surface || a.phrase).toLowerCase()) - article.paragraph.toLowerCase().indexOf((b.surface || b.phrase).toLowerCase())).forEach(item => { const row = document.createElement('div'); row.append(text('strong',item.phrase),text('span',item.meaning)); vocab.append(row); }); card.append(vocab);
-    const source = text('p', article.source ? `AI가 작성한 학습용 요약 · ${article.source.name} · ${article.source.published} ` : '가상 학습 예시 · 실제 기사와 출처가 없습니다.', 'source');
+    const source = text('p', article.source ? `원문 발췌 · 출처: ${article.source.name} · 원문 제목: ${article.source.original_headline || article.title} · 발행: ${article.source.published} · 번역 생성: ${article.generated_at || '확인되지 않음'} ` : '가상 학습 예시 · 실제 기사와 출처가 없습니다.', 'source');
     if (article.source) { try { const url = new URL(article.source.url); if (url.protocol === 'https:') { const link = text('a','원문 기사 보기 ↗'); link.href=url.href; link.target='_blank'; link.rel='noopener noreferrer'; source.append(link); } } catch (_) {} }
     if (article.wallpaper) { const link = text('a',' · 배경화면 PNG'); link.href=article.wallpaper; source.append(link); }
     card.append(source); return card;
@@ -40,15 +40,23 @@
       const response = await fetch('data/briefs.json', { cache: 'no-cache' }); if (!response.ok) throw new Error('데이터를 불러오지 못했습니다.');
       const data = await response.json(); const editions = data.editions.sort((a,b) => b.date.localeCompare(a.date)); if (!editions.length) throw new Error('표시할 에디션이 없습니다.');
       const select = $('#date-select'); editions.forEach(edition => { const option = text('option', edition.date); option.value = edition.date; select.append(option); });
-      const params = new URLSearchParams(location.search); const requested = params.get('date'); const initial = editions.find(e => e.date === requested) || editions.find(e => e.date === nzToday()) || editions[0];
+      const params = new URLSearchParams(location.search); const requested = params.get('date');
+      const nzHour = () => Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Pacific/Auckland',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
+      const today = nzToday(); const todayEdition=editions.find(e=>e.date===today);
+      const previous=editions.find(e=>e.date<today);
+      const initial = editions.find(e => e.date === requested) || (nzHour()<7 && todayEdition && previous ? previous : todayEdition) || editions[0];
+      let followingToday = !requested; let currentPhase = nzHour() < 7 ? 'night' : nzHour() < 17 ? 'morning' : 'evening';
       function render(date, updateUrl = false) {
         const edition = editions.find(e => e.date === date) || initial; select.value = edition.date;
         $('#edition-title').textContent = edition.date === nzToday() ? 'Today’s brief' : 'From the archive'; $('#edition-date').textContent = dateLabel(edition.date);
         const notice = $('#notice'); notice.hidden = edition.date === nzToday(); notice.textContent = '선택한 날짜의 에디션을 보여드립니다.';
-        const list = $('#articles'); list.replaceChildren(...edition.articles.map((a,i) => articleCard(a,edition.date,i)));
+        const list = $('#articles'); let articles = [...edition.articles];
+        if (followingToday && articles.length === 2 && articles.every(a=>a.source) && (nzHour()>=17 || nzHour()<7)) articles.reverse();
+        list.replaceChildren(...articles.map((a,i) => articleCard(a,edition.date,i)));
         if (updateUrl) { const url = new URL(location.href); url.searchParams.set('date',edition.date); url.hash = ''; history.replaceState(null,'',url); }
       }
-      select.addEventListener('change', () => render(select.value,true)); render(initial.date);
+      select.addEventListener('change', () => { followingToday=false; render(select.value,true); }); render(initial.date);
+      setInterval(() => { if (!followingToday) return; const phase=nzHour()<7?'night':nzHour()<17?'morning':'evening'; if (phase!==currentPhase) { currentPhase=phase; const d=nzToday(); const selected=(phase==='night' ? editions.find(e=>e.date<d) : editions.find(e=>e.date===d)) || editions[0]; render(selected.date); } },30000);
       if (location.hash) requestAnimationFrame(() => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView());
     } catch(error) { $('#articles').textContent = '콘텐츠를 불러오지 못했습니다. 로컬 서버를 실행했는지 확인한 후 다시 시도해 주세요.'; console.error(error); }
   }

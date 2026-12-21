@@ -1,9 +1,6 @@
 name: Deploy sample site
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17 6 * * *"
-      timezone: Pacific/Auckland
   push:
     branches: [main]
 permissions:

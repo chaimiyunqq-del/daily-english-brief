@@ -11,11 +11,11 @@ BOLD=os.environ.get('BRIEF_FONT_BOLD','/System/Library/Fonts/Supplemental/Arial 
 KO=os.environ.get('BRIEF_FONT_KOREAN','/System/Library/Fonts/AppleSDGothicNeo.ttc')
 INK='#252923'; GREEN='#405c4d'; SAGE='#D5E4C9'
 def f(path,size): return ImageFont.truetype(path,size)
-def render(article):
+def render(article, widget=False):
     image=Image.new('RGB',(W,H),'#f5f3ed'); d=ImageDraw.Draw(image)
     paragraph=article['paragraph']; entries=article['vocabulary']; spans=[]
     for item in entries:
-        surface=item.get('surface',item['phrase']); matches=list(re.finditer(re.escape(surface),paragraph,re.I))
+        surface=item.get('surface',item['phrase']); matches=list(re.finditer(r'(?<!\w)'+re.escape(surface)+r'(?!\w)',paragraph,re.I))
         if len(matches)!=1: raise ValueError('Expression must match once: '+surface)
         spans.append((matches[0].start(),matches[0].end(),item))
     spans.sort(key=lambda x:x[0])
@@ -54,14 +54,14 @@ def render(article):
         return (normal,strong,title,small,en,ko,title_lines,rows,lh,listrows,y) if y<=BOTTOM else None
     chosen=None
     # Preserve the paragraph, shrink first, then reduce optional expression entries.
-    for count in range(min(8,len(spans)),0,-1):
+    for count in range(min(8,len(spans)),-1,-1):
         for size in range(35,21,-1):
             chosen=layout(size,count)
             if chosen: break
         if chosen: break
     if not chosen: raise ValueError('Article cannot fit safely')
     normal,strong,title,small,en,ko,titles,rows,lh,listrows,end=chosen
-    y=TOP; d.text((LEFT,y),'DAILY ENGLISH BRIEF  /  '+('SAMPLE' if article.get('sample', False) else 'AI LEARNING SUMMARY'),font=small,fill=GREEN); y+=34
+    y=TOP; d.text((LEFT,y),'DAILY ENGLISH BRIEF  /  '+('SAMPLE' if article.get('sample', False) else 'SOURCE EXCERPT'),font=small,fill=GREEN); y+=34
     for t in titles: d.text((LEFT,y),t,font=title,fill=INK); y+=52
     y+=10; d.line((LEFT,y,RIGHT,y),fill='#a8b2a3',width=2); y+=15
     for row in rows:
@@ -70,7 +70,15 @@ def render(article):
             if marked: d.rectangle((int(x),y+4,int(x+width),y+lh-5),fill=SAGE)
             d.text((x,y),text,font=ft,fill=INK)
         y+=lh
-    y+=12; d.text((LEFT,y),'WORDS & EXPRESSIONS',font=small,fill=GREEN); y+=32
+    if widget:
+        box=image.crop((LEFT-20,TOP-20,RIGHT+20,y+10))
+        box.thumbnail((1000,1000),Image.Resampling.LANCZOS)
+        canvas=Image.new('RGB',(1024,1024),'#f5f3ed')
+        canvas.paste(box,((1024-box.width)//2,12))
+        out=io.BytesIO();canvas.save(out,format='PNG');return out.getvalue()
+    y+=12
+    if listrows:
+        d.text((LEFT,y),'WORDS & EXPRESSIONS',font=small,fill=GREEN); y+=32
     for (eng,korean) in listrows:
         for t in eng: d.text((LEFT,y),t,font=en,fill=INK); y+=32
         for t in korean: d.text((LEFT,y),t,font=ko,fill='#4a554c'); y+=30

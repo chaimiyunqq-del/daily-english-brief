@@ -19,7 +19,13 @@ function add(value,size,bold) { const t=widget.addText(value); t.font=bold?Font.
 const result=await readData();
 if (!result.data) { add('Daily English Brief',14,true); if(family!=='accessoryInline')add('Connect to the internet once.',11,false); }
 else {
-  const edition=result.data.editions[0], article=edition.articles[0];
+  let edition=result.data.editions[0], article=edition.articles[0], slot='morning';
+  if (result.data.mode==='real') {
+    let hour; try { hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Pacific/Auckland',hour:'2-digit',hourCycle:'h23'}).format(new Date())); } catch (_) { hour=new Date().getHours(); }
+    if (hour<7 && result.data.editions[1]) { edition=result.data.editions[1];slot='evening'; }
+    else if (hour>=17) slot='evening';
+    article=edition.articles.find(a=>a.id.endsWith('-'+slot)) || edition.articles[0];
+  }
   widget.url=`${BASE_URL}/?date=${encodeURIComponent(edition.date)}#${encodeURIComponent(article.id)}`;
   if(family==='accessoryInline') add(article.title,12,false);
   else if(family==='accessoryCircular') add('DAILY\nBRIEF',11,true);
@@ -28,7 +34,7 @@ else {
     const large=['large','extraLarge','extraLargePortrait'].includes(family); let picture=null;
     if(large) {
       const imagePath=fm.joinPath(fm.documentsDirectory(),`daily-brief-${article.id}.png`);
-      try { const req=new Request(`${BASE_URL}/widget.png?v=${encodeURIComponent(result.data.sample_date)}`); req.timeoutInterval=10; picture=await req.loadImage(); fm.writeImage(imagePath,picture); }
+      try { const imageUrl=result.data.mode==='real' ? `${BASE_URL}/published/${encodeURIComponent(edition.date)}/widget-${slot}.png` : `${BASE_URL}/widget.png`; const req=new Request(`${imageUrl}?v=${encodeURIComponent(edition.date)}`); req.timeoutInterval=10; picture=await req.loadImage(); fm.writeImage(imagePath,picture); }
       catch (_) { try { picture=fm.readImage(imagePath); } catch (_) {} }
     }
     if(picture) widget.backgroundImage=picture;

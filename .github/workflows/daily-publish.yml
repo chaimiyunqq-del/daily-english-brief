@@ -1,0 +1,55 @@
+name: Daily two-brief publication
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '07 5 * * *'
+      timezone: Pacific/Auckland
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation fonts-noto-cjk
+      - run: python -m pip install 'Pillow==11.3.0'
+      - name: Generate only if today's edition is missing
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BRIEF_FONT_REGULAR: /usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf
+          BRIEF_FONT_BOLD: /usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf
+          BRIEF_FONT_KOREAN: /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+        run: |
+          DAY=$(TZ=Pacific/Auckland date +%F)
+          if [ ! -f "published/$DAY/edition.json" ]; then
+            python scripts/daily_news.py /tmp/daily-edition
+            mkdir -p published
+            mv /tmp/daily-edition "published/$DAY"
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add "published/$DAY"
+            git commit -m "Publish brief $DAY"
+            git push origin HEAD:main
+          else
+            echo 'Existing edition preserved; skipping AI request.'
+          fi
+      - run: python scripts/build_site.py build/site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+      - id: deployment
+        uses: actions/deploy-pages@v4
