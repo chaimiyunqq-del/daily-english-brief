@@ -2,7 +2,9 @@
 const BASE = 'https://chaimiyunqq-del.github.io/daily-english-brief';
 const fm = FileManager.local();
 const dir = fm.documentsDirectory();
-const family = ['small','medium','large'].includes(config.widgetFamily) ? config.widgetFamily : 'large';
+const rawFamily=config.widgetFamily || 'large';
+const accessory=rawFamily.startsWith('accessory');
+const family = ['small','medium','large'].includes(rawFamily) ? rawFamily : 'large';
 const path = name => fm.joinPath(dir, 'deb-v2-' + name);
 const widget = new ListWidget();
 widget.backgroundColor = new Color('#f5f3ed');
@@ -24,6 +26,10 @@ try {
   if(!edition) throw new Error('No edition');
   const slot=now.hour<7 || now.hour>=17 ? 'evening' : 'morning';
   const article=edition.articles.find(a=>a.id.endsWith('-'+slot)) || edition.articles[0];
+  if (accessory) {
+    item={url:`${BASE}/?date=${encodeURIComponent(edition.date)}#examples-${encodeURIComponent(article.id)}`,title:article.title};
+    fm.writeString(path('accessory.json'),JSON.stringify(item));
+  } else {
   const spec=article.widget_images && article.widget_images[family];
   if(!spec || !spec.path || !Array.isArray(spec.size)) throw new Error('No image');
   // Paths are supplied by the same project; never load executable code.
@@ -33,10 +39,15 @@ try {
   item={url:`${BASE}/?date=${encodeURIComponent(edition.date)}#examples-${encodeURIComponent(article.id)}`,size:spec.size,image:family+'-'+edition.date+'-'+slot+'.png'};
   fm.writeImage(path(item.image),picture);
   fm.writeString(path(family+'.json'),JSON.stringify(item));
+  }
 } catch (_) {
-  try { item=JSON.parse(fm.readString(path(family+'.json'))); picture=fm.readImage(path(item.image)); } catch (_) {}
+  try { item=JSON.parse(fm.readString(path(accessory?'accessory.json':family+'.json'))); if(!accessory) picture=fm.readImage(path(item.image)); } catch (_) {}
 }
-if(picture && item) {
+if(accessory && item) {
+  widget.url=item.url;
+  const t=widget.addText(rawFamily==='accessoryCircular'?'DAILY BRIEF':item.title);
+  t.font=Font.boldSystemFont(rawFamily==='accessoryInline'?11:12); t.lineLimit=rawFamily==='accessoryRectangular'?2:1;
+} else if(picture && item) {
   widget.url=item.url;
   const image=widget.addImage(picture);
   image.imageSize=new Size(item.size[0],item.size[1]);
