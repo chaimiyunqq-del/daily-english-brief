@@ -1,0 +1,9 @@
+(() => {
+ const zone='Pacific/Auckland'; const nf=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+ const parts=d=>Object.fromEntries(nf.formatToParts(d).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
+ function nextBoundary(now) { let t=Math.floor(now.getTime()/60000)*60000+60000; for(let i=0;i<1600;i++,t+=60000){const p=parts(new Date(t));if((p.hour==='07'||p.hour==='17')&&p.minute==='00')return new Date(t);} throw Error('boundary unavailable'); }
+ const status=document.querySelector('#status'), history=document.querySelector('#history');let metadata=null;
+ function tick(){const now=new Date(),p=parts(now),next=nextBoundary(now),diff=Math.max(0,Math.ceil((next-now)/60000));const date=`${p.year}-${p.month}-${p.day}`,slot=Number(p.hour)>=7&&Number(p.hour)<17?'Morning Brief':'Evening Brief';
+ const current=metadata?.days?.find(d=>d.date===date);const lines=[`뉴질랜드 현지: ${date} ${p.hour}:${p.minute}`,`예정 시간대: ${slot} (실제 표시 콘텐츠 확인 필요)`,`오늘 생성된 뉴스: ${current?.count ?? '확인되지 않음'}/2`,`콘텐츠 생성 성공: ${metadata?.last_generated_at ?? '확인되지 않음'}`,`온라인 발행 성공: ${metadata?.last_published_at ?? '확인되지 않음'}`,`다음 교체: ${nf.format(next)} · ${Math.floor(diff/60)}시간 ${diff%60}분 후`,`일일 생성 예정: 설정되지 않음`,`자동화 상태: ${metadata?.automation_state ?? '확인되지 않음'}`,`최근 오류 또는 지연: ${metadata?.last_error ?? '확인되지 않음'}`,`아이폰 배경화면 적용: 확인되지 않음`];status.replaceChildren(...lines.map(v=>{let p=document.createElement('p');p.textContent=v;return p;})); }
+ fetch('data/publication-status.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{metadata=d;history.replaceChildren();if(!d?.days?.length){history.textContent='검증된 발행 기록이 없습니다.';}else for(const day of d.days.slice(0,7)){const p=document.createElement('p');p.textContent=JSON.stringify(day);history.append(p);}tick();}).catch(()=>{history.textContent='발행 기록을 확인할 수 없습니다.';tick();});tick();setInterval(tick,30000);
+})();
