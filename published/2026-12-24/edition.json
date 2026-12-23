@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-24",
+  "articles": [
+    {
+      "id": "morning",
+      "category": "SCIENCE & TECHNOLOGY",
+      "title": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
+      "paragraph": "On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation of the milestone. Since landing in Gale Crater in 2012, the rover has operated for 5,112 Martian days, or sols (a Martian day is 24 hours, 39 minutes), which is one more day than NASA’s Opportunity rover operated on Mars.",
+      "source": {
+        "name": "NASA",
+        "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+        "published": "2026-12-23T16:02:41+00:00",
+        "original_headline": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission"
+      },
+      "translation": "수요일, NASA의 큐리오시티 탐사선이 화성 표면에서 가장 오래 운영된 임무 기록을 경신했으며, 이 이정표를 앞두고 셀카를 촬영했습니다. 2012년 게일 크레이터에 착륙한 이후, 이 탐사선은 5,112 화성일(솔, 화성의 하루는 24시간 39분) 동안 운영되었는데, 이는 NASA의 오퍼튜니티 탐사선이 화성에서 운영된 기간보다 하루 더 긴 기록입니다.",
+      "vocabulary": [
+        {
+          "phrase": "broke the record",
+          "surface": "broke the record",
+          "meaning": "기록을 경신하다",
+          "examples": [
+            {
+              "english": "The athlete broke the record for the 100-meter dash.",
+              "translation": "그 선수는 100미터 달리기 기록을 경신했다."
+            },
+            {
+              "english": "Our company broke the record for annual sales this year.",
+              "translation": "우리 회사는 올해 연간 매출 기록을 경신했다."
+            },
+            {
+              "english": "She broke the record for the most books read in a month.",
+              "translation": "그녀는 한 달 동안 가장 많은 책을 읽은 기록을 경신했다."
+            }
+          ]
+        },
+        {
+          "phrase": "in anticipation of",
+          "surface": "in anticipation of",
+          "meaning": "~을 앞두고, ~을 예상하여",
+          "examples": [
+            {
+              "english": "We bought extra supplies in anticipation of the storm.",
+              "translation": "우리는 폭풍을 앞두고 추가 물품을 구매했다."
+            },
+            {
+              "english": "The crowd cheered in anticipation of the concert.",
+              "translation": "관중들은 콘서트를 앞두고 환호했다."
+            },
+            {
+              "english": "They saved money in anticipation of their wedding.",
+              "translation": "그들은 결혼식을 앞두고 돈을 저축했다."
+            }
+          ]
+        }
+      ],
+      "sample": false,
+      "generated_at": "2026-12-23T16:48:25.578129+00:00"
+    },
+    {
+      "id": "evening",
+      "category": "SCIENCE & TECHNOLOGY",
+      "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
+      "paragraph": "NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking test at the agency’s Kennedy Space Center in Florida. The agency is targeting no earlier than 6 a.m. EST Monday, Dec. 28, to begin the multi-hour, approximately 4-mile trek of its SLS short stack, which consists of the rocket’s core stage and solid rocket boosters without the upper stage.",
+      "source": {
+        "name": "NASA",
+        "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+        "published": "2026-12-22T22:28:49+00:00",
+        "original_headline": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage"
+      },
+      "translation": "NASA는 SLS(우주 발사 시스템) 로켓이 플로리다주 케네디 우주 센터의 39B 발사대로 이동하여 연료 주입 시험을 받게 됨에 따라 아르테미스 III 임무를 향한 또 다른 단계를 준비하고 있습니다. NASA는 12월 28일 월요일 오전 6시(동부 표준시) 이후에 로켓의 코어 스테이지와 상단부를 제외한 고체 로켓 부스터로 구성된 SLS 쇼트 스택의 약 4마일 이동을 시작하는 것을 목표로 하고 있습니다.",
+      "vocabulary": [
+        {
+          "phrase": "preparing for",
+          "surface": "preparing for",
+          "meaning": "~을 준비하는",
+          "examples": [
+            {
+              "english": "The students are preparing for their final exams.",
+              "translation": "학생들은 기말고사를 준비하고 있다."
+            },
+            {
+              "english": "We are preparing for a long journey.",
+              "translation": "우리는 긴 여행을 준비하고 있다."
+            },
+            {
+              "english": "The chef is preparing for the dinner rush.",
+              "translation": "요리사는 저녁 손님 몰림을 준비하고 있다."
+            }
+          ]
+        },
+        {
+          "phrase": "no earlier than",
+          "surface": "no earlier than",
+          "meaning": "~보다 빠르지 않은 (가장 빠른 시점이 ~인)",
+          "examples": [
+            {
+              "english": "The meeting will start no earlier than 2 p.m.",
+              "translation": "회의는 오후 2시보다 빠르지 않게 시작될 것이다."
+            },
+            {
+              "english": "You can leave no earlier than Friday.",
+              "translation": "당신은 금요일보다 빠르지 않게 떠날 수 있다."
+            },
+            {
+              "english": "The results will be available no earlier than next week.",
+              "translation": "결과는 다음 주보다 빠르지 않게 나올 것이다."
+            }
+          ]
+        }
+      ],
+      "sample": false,
+      "generated_at": "2026-12-23T16:48:25.578129+00:00"
+    }
+  ],
+  "generated_at": "2026-12-23T16:48:25.578129+00:00"
+}
