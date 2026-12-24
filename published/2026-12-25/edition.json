@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-25",
+  "articles": [
+    {
+      "id": "morning",
+      "category": "SCIENCE & TECHNOLOGY",
+      "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
+      "paragraph": "Young planets outside our solar system, called exoplanets, can be subjected to severe stresses under the influence of their host star, particularly if they are in close orbits. The active star’s powerful winds and strong radiation can strip the planet’s atmosphere, blowing it away into space. Astronomers using NASA’s Hubble Space Telescope have found a planet whose atmosphere is not only being removed, but also is being funneled toward the star by the star’s magnetic field. This represents a never-before-seen example of magnetic siphoning, a type of phenomenon known as magnetic star-planet interaction.",
+      "source": {
+        "name": "NASA",
+        "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
+        "published": "2026-12-24T10:00:00+00:00",
+        "original_headline": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere"
+      },
+      "translation": "태양계 밖의 젊은 행성인 외계 행성은 특히 모항성 근처 궤도를 돌 경우, 모항성의 영향으로 심각한 스트레스를 받을 수 있습니다. 활동적인 항성의 강력한 바람과 강한 방사선은 행성의 대기를 벗겨내어 우주 공간으로 날려버릴 수 있습니다. NASA의 허블 우주 망원경을 사용하는 천문학자들은 대기가 제거될 뿐만 아니라 항성의 자기장에 의해 항성 쪽으로 깔때기처럼 빨려 들어가는 행성을 발견했습니다. 이는 자기 별-행성 상호작용으로 알려진 현상의 일종인 자기 사이펀 현상의 전례 없는 사례를 보여줍니다.",
+      "vocabulary": [
+        {
+          "phrase": "outside our solar system",
+          "surface": "outside our solar system",
+          "meaning": "우리 태양계 밖의",
+          "examples": [
+            {
+              "english": "Scientists are searching for life outside our solar system.",
+              "translation": "과학자들은 우리 태양계 밖에서 생명체를 찾고 있습니다."
+            },
+            {
+              "english": "Many exoplanets exist outside our solar system.",
+              "translation": "우리 태양계 밖에는 많은 외계 행성이 존재합니다."
+            },
+            {
+              "english": "Signals from outside our solar system are rare.",
+              "translation": "우리 태양계 밖에서 오는 신호는 드뭅니다."
+            }
+          ]
+        },
+        {
+          "phrase": "in close orbits",
+          "surface": "in close orbits",
+          "meaning": "가까운 궤도에 있는",
+          "examples": [
+            {
+              "english": "Planets in close orbits experience extreme heat.",
+              "translation": "가까운 궤도에 있는 행성들은 극심한 열을 경험합니다."
+            },
+            {
+              "english": "Satellites in close orbits provide high-resolution images.",
+              "translation": "가까운 궤도에 있는 위성들은 고해상도 이미지를 제공합니다."
+            },
+            {
+              "english": "Objects in close orbits are affected by tidal forces.",
+              "translation": "가까운 궤도에 있는 물체들은 조석력의 영향을 받습니다."
+            }
+          ]
+        },
+        {
+          "phrase": "blowing it away",
+          "surface": "blowing it away",
+          "meaning": "그것을 날려버리는",
+          "examples": [
+            {
+              "english": "The strong wind is blowing it away from the shore.",
+              "translation": "강한 바람이 그것을 해안에서 멀리 날려버리고 있습니다."
+            },
+            {
+              "english": "The fan is blowing it away, so please secure the papers.",
+              "translation": "선풍기가 그것을 날려버리고 있으니 서류를 고정해주세요."
+            },
+            {
+              "english": "The storm is blowing it away into the forest.",
+              "translation": "폭풍이 그것을 숲속으로 날려버리고 있습니다."
+            }
+          ]
+        },
+        {
+          "phrase": "never-before-seen",
+          "surface": "never-before-seen",
+          "meaning": "전례 없는, 이전에 본 적 없는",
+          "examples": [
+            {
+              "english": "This is a never-before-seen discovery in biology.",
+              "translation": "이것은 생물학 분야에서 전례 없는 발견입니다."
+            },
+            {
+              "english": "They captured a never-before-seen image of the galaxy.",
+              "translation": "그들은 은하의 전례 없는 이미지를 포착했습니다."
+            },
+            {
+              "english": "The team achieved a never-before-seen level of efficiency.",
+              "translation": "그 팀은 전례 없는 수준의 효율성을 달성했습니다."
+            }
+          ]
+        }
+      ],
+      "sample": false,
+      "generated_at": "2026-12-24T16:46:18.348821+00:00"
+    },
+    {
+      "id": "evening",
+      "category": "SCIENCE & TECHNOLOGY",
+      "title": "Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars",
+      "paragraph": "Written by Lucy Thompson, Senior Research Scientist, University of New Brunswick, Canada As well as looking in the nearfield, there are several large Mastcam mosaics planned to capture the spectacular scenery around us. This helps us to place our current location in the larger scale context, as well as plan for future observations and drives. Navcam and Mastcam imaging is planned to allow continued monitoring of environmental and atmospheric conditions in Gale crater. We will also capture combined observations of the atmosphere with APXS and ChemCam passive mode.",
+      "source": {
+        "name": "NASA",
+        "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/",
+        "published": "2026-12-23T22:42:08+00:00",
+        "original_headline": "Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars"
+      },
+      "translation": "캐나다 뉴브런즈윅 대학교의 수석 연구원 루시 톰슨 작성. 근거리 관측뿐만 아니라, 우리 주변의 장관을 포착하기 위해 계획된 여러 대의 대형 마스트캠(Mastcam) 모자이크 촬영이 있습니다. 이는 우리가 현재 위치를 더 큰 규모의 맥락에서 파악하고, 향후 관측 및 주행을 계획하는 데 도움이 됩니다. 게일 분화구의 환경 및 대기 상태를 지속적으로 모니터링하기 위해 내브캠(Navcam) 및 마스트캠 이미징이 계획되어 있습니다. 또한 APXS 및 ChemCam 수동 모드를 사용하여 대기에 대한 통합 관측을 수행할 예정입니다.",
+      "vocabulary": [
+        {
+          "phrase": "in the larger scale context",
+          "surface": "in the larger scale context",
+          "meaning": "더 큰 규모의 맥락에서",
+          "examples": [
+            {
+              "english": "We must view this issue in the larger scale context.",
+              "translation": "우리는 이 문제를 더 큰 규모의 맥락에서 보아야 합니다."
+            },
+            {
+              "english": "The data makes sense in the larger scale context.",
+              "translation": "그 데이터는 더 큰 규모의 맥락에서 이해가 됩니다."
+            },
+            {
+              "english": "Consider the project in the larger scale context.",
+              "translation": "그 프로젝트를 더 큰 규모의 맥락에서 고려하세요."
+            }
+          ]
+        },
+        {
+          "phrase": "plan for future",
+          "surface": "plan for future",
+          "meaning": "미래를 계획하다",
+          "examples": [
+            {
+              "english": "It is important to plan for future challenges.",
+              "translation": "미래의 도전을 계획하는 것은 중요합니다."
+            },
+            {
+              "english": "We need to plan for future growth.",
+              "translation": "우리는 미래의 성장을 계획해야 합니다."
+            },
+            {
+              "english": "They started to plan for future investments.",
+              "translation": "그들은 미래의 투자를 계획하기 시작했습니다."
+            }
+          ]
+        },
+        {
+          "phrase": "continued monitoring",
+          "surface": "continued monitoring",
+          "meaning": "지속적인 모니터링",
+          "examples": [
+            {
+              "english": "The patient requires continued monitoring.",
+              "translation": "그 환자는 지속적인 모니터링이 필요합니다."
+            },
+            {
+              "english": "Continued monitoring of the system prevents errors.",
+              "translation": "시스템에 대한 지속적인 모니터링은 오류를 방지합니다."
+            },
+            {
+              "english": "We ensure safety through continued monitoring.",
+              "translation": "우리는 지속적인 모니터링을 통해 안전을 보장합니다."
+            }
+          ]
+        }
+      ],
+      "sample": false,
+      "generated_at": "2026-12-24T16:46:18.348821+00:00"
+    }
+  ],
+  "generated_at": "2026-12-24T16:46:18.348821+00:00"
+}
