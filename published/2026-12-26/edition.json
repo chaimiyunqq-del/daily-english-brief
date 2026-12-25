@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-26",
+  "articles": [
+    {
+      "id": "morning",
+      "category": "SCIENCE & TECHNOLOGY",
+      "title": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
+      "paragraph": "Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones to the Moon’s South Pole region is moving forward at the agency’s Jet Propulsion Laboratory in Southern California. The mission, MoonFall, is part of Phase 1 of Moon Base, humanity’s first lunar outpost.",
+      "source": {
+        "name": "NASA",
+        "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
+        "published": "2026-12-23T17:00:09+00:00",
+        "original_headline": "NASA’s MoonFall Lunar Drones Taking Shape at JPL"
+      },
+      "translation": "NASA의 인제뉴이티 화성 헬리콥터가 화성의 하늘을 가로질러 비행한 선구적인 비행에서 영감을 받아, 달 남극 지역으로 비행 드론 그룹을 보내는 임무가 남부 캘리포니아에 위치한 NASA 제트추진연구소에서 추진되고 있습니다. '문폴(MoonFall)'이라 명명된 이 임무는 인류 최초의 달 전초기지인 '문 베이스(Moon Base)' 1단계의 일부입니다.",
+      "vocabulary": [
+        {
+          "phrase": "moving forward",
+          "surface": "moving forward",
+          "meaning": "진행 중인, 추진되는",
+          "examples": [
+            {
+              "english": "The project is moving forward despite the budget cuts.",
+              "translation": "예산 삭감에도 불구하고 그 프로젝트는 진행되고 있습니다."
+            },
+            {
+              "english": "Negotiations are moving forward slowly.",
+              "translation": "협상이 천천히 진행되고 있습니다."
+            },
+            {
+              "english": "We are moving forward with our expansion plans.",
+              "translation": "우리는 확장 계획을 추진하고 있습니다."
+            }
+          ]
+        },
+        {
+          "phrase": "part of",
+          "surface": "part of",
+          "meaning": "~의 일부",
+          "examples": [
+            {
+              "english": "This book is part of a larger series.",
+              "translation": "이 책은 더 큰 시리즈의 일부입니다."
+            },
+            {
+              "english": "Exercise is an important part of a healthy lifestyle.",
+              "translation": "운동은 건강한 생활 방식의 중요한 부분입니다."
+            },
+            {
+              "english": "He was part of the original team.",
+              "translation": "그는 원래 팀의 일원이었습니다."
+            }
+          ]
+        }
+      ],
+      "sample": false,
+      "generated_at": "2026-12-25T16:42:29.693163+00:00"
+    },
+    {
+      "id": "evening",
+      "category": "SCIENCE & TECHNOLOGY",
+      "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
+      "paragraph": "Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide coverage of a series of U.S. spacewalks to restore functionality to one of the International Space Station’s two external cooling loops, which help regulate temperatures, after one of the loops shutdown unexpectedly on Dec. 21. The first spacewalk is scheduled to begin at 7:30 a.m. EST on Thursday, Dec. 24, with coverage starting at 6 a.m.",
+      "source": {
+        "name": "NASA",
+        "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+        "published": "2026-12-22T21:57:06+00:00",
+        "original_headline": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module"
+      },
+      "translation": "편집자 주: 이 공지는 최신 보도 내용과 미국 우주유영 102회 시작 시간을 반영하기 위해 2026년 12월 22일에 업데이트되었습니다. NASA는 12월 21일 예상치 못하게 가동이 중단된 국제우주정거장의 외부 냉각 루프 두 개 중 하나를 복구하기 위한 일련의 미국 우주유영 보도를 제공할 예정입니다. 이 냉각 루프는 온도 조절을 돕는 역할을 합니다. 첫 번째 우주유영은 12월 24일 목요일 오전 7시 30분(미 동부 표준시)에 시작될 예정이며, 보도는 오전 6시부터 시작됩니다.",
+      "vocabulary": [
+        {
+          "phrase": "Editor’s note",
+          "surface": "Editor’s note",
+          "meaning": "편집자 주",
+          "examples": [
+            {
+              "english": "Editor’s note: The author has since corrected the statistics.",
+              "translation": "편집자 주: 저자가 이후 통계를 수정했습니다."
+            },
+            {
+              "english": "Please read the Editor’s note at the bottom of the page.",
+              "translation": "페이지 하단의 편집자 주를 읽어주세요."
+            },
+            {
+              "english": "The Editor’s note clarifies the source of the data.",
+              "translation": "편집자 주는 데이터의 출처를 명확히 합니다."
+            }
+          ]
+        },
+        {
+          "phrase": "scheduled to begin",
+          "surface": "scheduled to begin",
+          "meaning": "시작될 예정인",
+          "examples": [
+            {
+              "english": "The concert is scheduled to begin at eight.",
+              "translation": "콘서트는 8시에 시작될 예정입니다."
+            },
+            {
+              "english": "The meeting is scheduled to begin shortly.",
+              "translation": "회의가 곧 시작될 예정입니다."
+            },
+            {
+              "english": "Construction is scheduled to begin next month.",
+              "translation": "공사는 다음 달에 시작될 예정입니다."
+            }
+          ]
+        }
+      ],
+      "sample": false,
+      "generated_at": "2026-12-25T16:42:29.693163+00:00"
+    }
+  ],
+  "generated_at": "2026-12-25T16:42:29.693163+00:00"
+}
